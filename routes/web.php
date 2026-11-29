@@ -12,6 +12,7 @@ use App\Http\Controllers\frontend\HomeController;
 use App\Http\Controllers\frontend\LoginController;
 use App\Http\Controllers\frontend\ProductController;
 use App\Http\Controllers\frontend\RegisterController;
+use App\Http\Controllers\frontend\ShopController;
 use App\Http\Controllers\MailController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
@@ -58,6 +59,10 @@ Route::post('/checkout/login', [CheckoutController::class, 'signin']);
 Route::get('/checkout/register', [CheckoutController::class, 'register']);
 Route::post('/checkout/register', [CheckoutController::class, 'signup']);
 Route::get('/checkout/order', [CheckoutController::class, 'order']);
+
+Route::get('/shop', [ShopController::class, 'index']);
+Route::post('/shop', [ShopController::class, 'search']);
+Route::post('/shop/search-advanced/ajax', [ShopController::class, 'searchAdvanced']);
 
 //Admin
 Route::get('/admin/dashboard', [DashboardController::class, 'index']);

@@ -218,7 +218,7 @@
                             <div class="single-products">
                                 <div class="productinfo text-center">
                                     <a href="{{asset('/product-details/'.$product->id)}}">
-                                        <img src="{{asset('upload/product/'.$product->id_user.'/hinh3_'.$product->hinhanh)}}" alt="" />
+                                        <img src="{{asset('upload/product/'.$product->id_user.'/'.$product->hinhanh)}}" alt="" />
 
                                         <h2>{{$product->price}}</h2>
                                         <p>{{$product->name}}</p>

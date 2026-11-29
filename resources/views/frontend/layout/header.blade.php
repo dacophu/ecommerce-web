@@ -102,7 +102,7 @@
                             <li><a href="{{url('/')}}">Home</a></li>
                             <li class="dropdown"><a href="#">Shop<i class="fa fa-angle-down"></i></a>
                                 <ul role="menu" class="sub-menu">
-                                    <li><a href="shop.html">Products</a></li>
+                                    <li><a href="{{url('/shop')}}">Products</a></li>
                                     <li><a href="product-details.html">Product Details</a></li>
                                     <li><a href="checkout.html">Checkout</a></li>
                                     <li><a href="cart.html">Cart</a></li>
@@ -121,11 +121,18 @@
                     </div>
                 </div>
                 <div class="col-sm-3">
-                    <div class="search_box pull-right">
-                        <input type="text" placeholder="Search" />
+                    <div class="search_box pull-right">\
+                        <form action="{{url('/shop')}}" method="POST">
+                            @csrf
+                            <input type="text" placeholder="Search" name="keyWord" />
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
     </div><!--/header-bottom-->
 </header><!--/header-->
+
+<script>
+
+</script>
