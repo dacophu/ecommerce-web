@@ -4,7 +4,7 @@
 
 <section id="advertisement">
     <div class="container">
-        <img src="images/shop/advertisement.jpg" alt="" />
+        <img src="{{asset('frontend/images/shop/advertisement.jpg')}}" alt="" />
     </div>
 </section>
 
@@ -145,7 +145,7 @@
                     </div><!--/price-range-->
 
                     <div class="shipping text-center"><!--shipping-->
-                        <img src="images/home/shipping.jpg" alt="" />
+                        <img src="{{asset('frontend/images/home/shipping.jpg')}}" alt="" />
                     </div><!--/shipping-->
 
                 </div>
@@ -236,34 +236,18 @@
     </div>
 </section>
 
+<script src="{{asset('frontend/js/price-range.js')}}"></script>
 <script>
     $.ajaxSetup({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
     });
-
-    const searchBtn = document.getElementById("search-btn");
-    searchBtn.addEventListener("click", () => {
-        const div = searchBtn.closest("div");
-
-        $.ajax({
-            type: 'POST',
-            url: "{{url('/shop/search-advanced/ajax')}}",
-            data: {
-                name: div.querySelector("input").value,
-                price: div.querySelector("#price-select").value,
-                category: div.querySelector("#category-select").value,
-                brand: div.querySelector("#brand-select").value,
-                status: div.querySelector("#status-select").value,
-            },
-            success: function(data) {
-                data = data.data;
-                console.log(data);
-                const productContainer = document.getElementById("product-container");
-                productContainer.innerHTML = ``;
-                data.map((item) => {
-                    productContainer.innerHTML += `  <div class="col-sm-4">
+    const loadProduct = (data) => {
+        const productContainer = document.getElementById("product-container");
+        productContainer.innerHTML = ``;
+        data.map((item) => {
+            productContainer.innerHTML += `  <div class="col-sm-4">
                         <div class="product-image-wrapper">
                             <div class="single-products">
                                 <div class="productinfo text-center">
@@ -288,10 +272,54 @@
                             </div>
                         </div>
                     </div>`;
-                })
+        })
+    }
 
+    //search
+    const searchBtn = document.getElementById("search-btn");
+    searchBtn.addEventListener("click", () => {
+        const div = searchBtn.closest("div");
+
+        $.ajax({
+            type: 'POST',
+            url: "{{url('/shop/search-advanced/ajax')}}",
+            data: {
+                name: div.querySelector("input").value,
+                price: div.querySelector("#price-select").value,
+                category: div.querySelector("#category-select").value,
+                brand: div.querySelector("#brand-select").value,
+                status: div.querySelector("#status-select").value,
+            },
+            success: function(data) {
+                data = data.data;
+                console.log(data);
+                loadProduct(data.data);
 
             }
+        })
+    })
+
+    //search price slider
+    $(document).ready(function() {
+        const sliderTrack = document.querySelector(".slider-track");
+        const slider = document.querySelector("#sl2");
+        sliderTrack.addEventListener("mouseout", () => {
+            price = slider.value.split(",");
+            min = parseInt(price[0]);
+            max = parseInt(price[1]);
+            $.ajax({
+                type: 'POST',
+                url: "{{url('/shop/search-price/ajax')}}",
+                data: {
+                    min: min,
+                    max: max
+                },
+                success: function(data) {
+                    data = data.data;
+                    console.log(data);
+                    loadProduct(data);
+                }
+            })
         })
     })
 </script>

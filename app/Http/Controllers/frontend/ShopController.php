@@ -12,7 +12,8 @@ class ShopController extends Controller
 {
     public function index()
     {
-        $data = Product::all();
+        // $data = Product::all();
+        $data = Product::paginate(6);
         foreach ($data as $item) {
             $images = json_decode($item->hinhanh, true);
             $item->image = $images[0];
@@ -59,7 +60,18 @@ class ShopController extends Controller
             $q->where("status", 0);
         }
 
-        $data = $q->get();
+        // $data = $q->get();
+        $data = $q->paginate(6);
+        foreach ($data as $item) {
+            $images = json_decode($item->hinhanh, true);
+            $item->image = $images[0];
+        }
+        return response()->json(['data' => $data]);
+    }
+
+    public function searchPrice(Request $request)
+    {
+        $data = Product::whereBetween('price', [$request->min, $request->max])->get();
         foreach ($data as $item) {
             $images = json_decode($item->hinhanh, true);
             $item->image = $images[0];

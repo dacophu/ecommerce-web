@@ -64,6 +64,8 @@ Route::get('/shop', [ShopController::class, 'index']);
 Route::post('/shop', [ShopController::class, 'search']);
 Route::post('/shop/search-advanced/ajax', [ShopController::class, 'searchAdvanced']);
 
+Route::post('/shop/search-price/ajax', [ShopController::class, 'searchPrice']);
+
 //Admin
 Route::get('/admin/dashboard', [DashboardController::class, 'index']);
 
