@@ -34,4 +34,10 @@ class LoginController extends Controller
             return redirect()->back()->withErrors('Email or password is not correct');
         }
     }
+
+    public function logout()
+    {
+        Auth::logout();
+        return view('frontend/member/login');
+    }
 }
