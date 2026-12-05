@@ -8,6 +8,7 @@ use App\Http\Controllers\frontend\AccountController;
 use App\Http\Controllers\frontend\BlogController as FrontendBlogController;
 use App\Http\Controllers\frontend\CartController;
 use App\Http\Controllers\frontend\CheckoutController;
+use App\Http\Controllers\frontend\ForgetPasswordController;
 use App\Http\Controllers\frontend\HomeController;
 use App\Http\Controllers\frontend\LoginController;
 use App\Http\Controllers\frontend\ProductController;
@@ -26,8 +27,30 @@ Route::get('/test', [MailController::class, 'index']);
 
 //frontend
 Route::get('/', [HomeController::class, 'index']);
+Route::get('/blog', [FrontendBlogController::class, 'index']);
+Route::get('/blog/page/{page}', [FrontendBlogController::class, 'changePage']);
+Route::get('/blog/{id}', [FrontendBlogController::class, 'index2']);
 
+Route::post('blog/rate/ajax', [FrontendBlogController::class, 'rate']);
+Route::post('blog/comment/ajax', [FrontendBlogController::class, 'comment']);
 
+Route::get('/cart', [CartController::class, 'index']);
+Route::post('/cart/update-quantity/ajax', [CartController::class, 'updateQty']);
+Route::post('/cart/delete/ajax', [CartController::class, 'delete']);
+
+Route::get('/checkout', [CheckoutController::class, 'index']);
+Route::post('/checkout/login', [CheckoutController::class, 'signin']);
+Route::get('/checkout/register', [CheckoutController::class, 'register']);
+Route::post('/checkout/register', [CheckoutController::class, 'signup']);
+Route::get('/checkout/order', [CheckoutController::class, 'order']);
+
+Route::get('/shop', [ShopController::class, 'index']);
+Route::post('/shop', [ShopController::class, 'search']);
+Route::post('/shop/search-advanced/ajax', [ShopController::class, 'searchAdvanced']);
+
+Route::post('/shop/search-price/ajax', [ShopController::class, 'searchPrice']);
+Route::get('/product-details/{id}', [ProductController::class, 'index']);
+Route::post('/product/add-to-cart/ajax', [ProductController::class, 'addToCart']);
 Route::get('/member/logout', [LoginController::class, 'logout']);
 //Phan quyen
 
@@ -58,12 +81,7 @@ Route::group([
 Route::group([
     'middleware' => ['member']
 ], function () {
-    Route::get('/blog', [FrontendBlogController::class, 'index']);
-    Route::get('/blog/page/{page}', [FrontendBlogController::class, 'changePage']);
-    Route::get('/blog/{id}', [FrontendBlogController::class, 'index2']);
 
-    Route::post('blog/rate/ajax', [FrontendBlogController::class, 'rate']);
-    Route::post('blog/comment/ajax', [FrontendBlogController::class, 'comment']);
 
     Route::get('/account', [AccountController::class, 'index']);
     Route::post('/account/update', [AccountController::class, 'update']);
@@ -73,24 +91,6 @@ Route::group([
     Route::get('/account/edit-product/{id}', [ProductController::class, 'edit']);
     Route::post('/account/edit-product/{id}', [ProductController::class, 'update']);
     Route::get('/account/delete-product/{id}', [ProductController::class, 'delete']);
-    Route::get('/product-details/{id}', [ProductController::class, 'index']);
-    Route::post('/product/add-to-cart/ajax', [ProductController::class, 'addToCart']);
-
-    Route::get('/cart', [CartController::class, 'index']);
-    Route::post('/cart/update-quantity/ajax', [CartController::class, 'updateQty']);
-    Route::post('/cart/delete/ajax', [CartController::class, 'delete']);
-
-    Route::get('/checkout', [CheckoutController::class, 'index']);
-    Route::post('/checkout/login', [CheckoutController::class, 'signin']);
-    Route::get('/checkout/register', [CheckoutController::class, 'register']);
-    Route::post('/checkout/register', [CheckoutController::class, 'signup']);
-    Route::get('/checkout/order', [CheckoutController::class, 'order']);
-
-    Route::get('/shop', [ShopController::class, 'index']);
-    Route::post('/shop', [ShopController::class, 'search']);
-    Route::post('/shop/search-advanced/ajax', [ShopController::class, 'searchAdvanced']);
-
-    Route::post('/shop/search-price/ajax', [ShopController::class, 'searchPrice']);
 });
 
 Route::group([
@@ -101,4 +101,7 @@ Route::group([
 
     Route::get('/member/register', [RegisterController::class, 'index']);
     Route::post('/member/register', [RegisterController::class, 'register']);
+
+    Route::get('/member/forget-password', [ForgetPasswordController::class, 'index']);
+    Route::post('/member/forget-password', [ForgetPasswordController::class, 'sendEmail']);
 });

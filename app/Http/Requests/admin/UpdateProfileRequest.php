@@ -24,6 +24,7 @@ class UpdateProfileRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'user_id' => 'required', //api
             'name' => 'required',
             'password' => 'required',
             // 'email' => 'required|email|unique:users',
