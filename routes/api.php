@@ -24,6 +24,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('/member/add-product', [MemberController::class, 'addProduct']);
     Route::post('/blog/rate', [BlogController::class, 'rate']);
     Route::post('/blog/comment', [BlogController::class, 'comment']);
+    Route::post('admin/blog/add', [BlogController::class, 'insert']);
+    Route::post('admin/blog/edit/{id}', [BlogController::class, 'update']);
 });
 Route::post('/member/login', [MemberController::class, 'signin']);
 Route::post('/member/register', [MemberController::class, 'signup']);
