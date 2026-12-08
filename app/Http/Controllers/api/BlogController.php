@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use App\Models\Rate;
 use App\Models\Comment;
 use Exception;
+use Illuminate\Support\Facades\Auth;
 
 class BlogController extends Controller
 {
@@ -28,7 +29,7 @@ class BlogController extends Controller
     public function rate(Request $request)
     {
         try {
-            Rate::insert(["id_blog" => $request->id_blog, "id_user" => $request->id_user, "rate" => $request->rate]);
+            Rate::insert(["id_blog" => $request->id_blog, "id_user" => Auth::id(), "rate" => $request->rate]);
             return response()->json(['Message' => 'Rate successfully'], 200);
         } catch (Exception $ex) {
             return response()->json(['Message' => 'Error'], 400);
@@ -42,7 +43,7 @@ class BlogController extends Controller
             if ($request->level) {
                 $level = $request->level;
             }
-            Comment::insert(["id_blog" => $request->id_blog, "id_user" => $request->id_user, "cmt" => $request->cmt, "level" => $level, "created_at" => now(), "updated_at" => now()]);
+            Comment::insert(["id_blog" => $request->id_blog, "id_user" => Auth::id(), "cmt" => $request->cmt, "level" => $level, "created_at" => now(), "updated_at" => now()]);
             $data = Comment::where('id_blog', $request->id_blog)->orderBy('updated_at', 'desc')->firstOrFail();
 
             return response()->json(['data' => $data]);
